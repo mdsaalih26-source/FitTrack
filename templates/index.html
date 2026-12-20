@@ -1,0 +1,305 @@
+
+{% extends "base.html" %}
+
+{% block title %}FitTrack | Login{% endblock %}
+
+{% block auth_content %}
+
+<style>
+    .login-container {
+        width: 100%;
+        max-width: 1000px;
+        min-height: 580px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #171727;
+        border: 1px solid #292941;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .login-left {
+        background: linear-gradient(
+            145deg,
+            #6d28d9,
+            #32145f,
+            #151025
+        );
+        padding: 55px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-left::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border: 45px solid rgba(255,255,255,0.07);
+        border-radius: 50%;
+        right: -100px;
+        bottom: -90px;
+    }
+
+    .login-brand {
+        font-size: 27px;
+        font-weight: bold;
+        color: white;
+        margin-bottom: 65px;
+    }
+
+    .login-brand span {
+        color: #ddd6fe;
+    }
+
+    .login-left h1 {
+        font-size: 43px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .login-left p {
+        color: #e9ddff;
+        line-height: 1.8;
+        font-size: 15px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .login-benefits {
+        margin-top: 35px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .login-benefits div {
+        margin-bottom: 17px;
+        color: #ffffff;
+        font-size: 14px;
+    }
+
+    .login-right {
+        padding: 55px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login-right h2 {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .login-description {
+        color: #a1a1b5;
+        font-size: 14px;
+        margin-bottom: 32px;
+    }
+
+    .login-form-group {
+        margin-bottom: 21px;
+    }
+
+    .login-form-group label {
+        display: block;
+        color: #ddd;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .login-form-group input {
+        width: 100%;
+        padding: 15px;
+        background: #10101d;
+        color: white;
+        border: 1px solid #33334c;
+        border-radius: 10px;
+        outline: none;
+    }
+
+    .login-form-group input:focus {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 15px;
+        margin-top: 10px;
+        background: linear-gradient(90deg, #7c3aed, #9333ea);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .login-button:hover {
+        background: linear-gradient(90deg, #6d28d9, #7e22ce);
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 25px;
+        color: #a1a1b5;
+        font-size: 14px;
+    }
+
+    .login-footer a {
+        color: #a78bfa;
+        font-weight: bold;
+    }
+
+    .login-message {
+        background: rgba(239,68,68,0.12);
+        border: 1px solid #ef4444;
+        padding: 12px;
+        border-radius: 8px;
+        color: #fca5a5;
+        margin-bottom: 18px;
+        font-size: 13px;
+    }
+
+    @media(max-width: 750px) {
+        .login-container {
+            grid-template-columns: 1fr;
+        }
+
+        .login-left {
+            padding: 35px;
+            min-height: 250px;
+        }
+
+        .login-brand {
+            margin-bottom: 25px;
+        }
+
+        .login-left h1 {
+            font-size: 32px;
+        }
+
+        .login-benefits {
+            display: none;
+        }
+
+        .login-right {
+            padding: 35px 25px;
+        }
+    }
+</style>
+
+
+<div class="login-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="login-left">
+
+        <div class="login-brand">
+            🏋 Fit<span>Track</span>
+        </div>
+
+        <h1>
+            Train Harder.<br>
+            Live Healthier.
+        </h1>
+
+        <p>
+            Your personal fitness companion.
+            Track workouts, monitor nutrition and
+            achieve your fitness goals.
+        </p>
+
+        <div class="login-benefits">
+            <div>✓ Personalized workout plans</div>
+            <div>✓ Daily nutrition tracking</div>
+            <div>✓ Monitor your fitness progress</div>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="login-right">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="login-description">
+            Sign in to continue your fitness journey.
+        </p>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="login-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="login-form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="login-form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit" class="login-button">
+                Sign In →
+            </button>
+
+        </form>
+
+
+        <div class="login-footer">
+            Don't have an account?
+            <a href="{{ url_for('signup') }}">Sign Up</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

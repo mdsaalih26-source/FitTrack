@@ -1,0 +1,480 @@
+
+{% extends "base.html" %}
+
+{% block title %}Fitness Details | FitTrack{% endblock %}
+
+{% block heading %}Fitness Details{% endblock %}
+
+{% block subtitle %}
+Learn how to train safely, build muscle and improve your fitness.
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .details-section {
+        background: #171727;
+        border: 1px solid #292941;
+        border-radius: 16px;
+        padding: 23px;
+        margin-bottom: 22px;
+    }
+
+    .details-section h2 {
+        color: #a78bfa;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .details-section p {
+        color: #b5b5c8;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .level-card {
+        background: #171727;
+        border: 1px solid #292941;
+        border-radius: 15px;
+        padding: 20px;
+    }
+
+    .level-card h3 {
+        color: #a78bfa;
+        margin-bottom: 12px;
+    }
+
+    .level-card p {
+        color: #b5b5c8;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 8px;
+    }
+
+    .details-table {
+        overflow-x: auto;
+    }
+
+    .details-table table {
+        min-width: 550px;
+    }
+
+    .details-table th {
+        color: #a78bfa;
+    }
+
+    .tip-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .tip-item {
+        background: #202035;
+        border-radius: 12px;
+        padding: 17px;
+    }
+
+    .tip-item h4 {
+        color: #ffffff;
+        margin-bottom: 8px;
+    }
+
+    .tip-item p {
+        font-size: 13px;
+    }
+
+    .notice {
+        background: rgba(139, 92, 246, 0.12);
+        border-left: 4px solid #8b5cf6;
+        padding: 17px;
+        border-radius: 8px;
+        color: #ddd6fe;
+        line-height: 1.7;
+        font-size: 13px;
+        margin-top: 15px;
+    }
+
+    @media(max-width: 850px) {
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .tip-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+<!-- INTRODUCTION -->
+
+<div class="details-section">
+    <h2>💪 Your Fitness Guide</h2>
+
+    <p>
+        Welcome to FitTrack Fitness Guide! Learn how many sets
+        you can perform, how long you should rest between sets
+        and how to organize your weekly training.
+    </p>
+
+    <div class="notice">
+        Remember: Training volume should increase gradually.
+        More sets do not always mean better results.
+        Proper technique and recovery are important.
+    </div>
+</div>
+
+
+<!-- FITNESS LEVELS -->
+
+<div class="details-section">
+    <h2>🏋️ Choose Your Fitness Level</h2>
+
+    <div class="details-grid">
+
+        <div class="level-card">
+            <h3>🌱 Beginner</h3>
+
+            <p><strong>Experience:</strong> 0–6 months</p>
+
+            <p><strong>Sets per muscle:</strong> 4–8 weekly sets</p>
+
+            <p><strong>Repetitions:</strong> 8–12 reps</p>
+
+            <p><strong>Rest:</strong> 90–180 seconds</p>
+
+            <p><strong>Training:</strong> 2–3 days weekly</p>
+
+            <p>
+                Focus on learning correct exercise technique
+                and building consistency.
+            </p>
+        </div>
+
+
+        <div class="level-card">
+            <h3>⚡ Intermediate</h3>
+
+            <p><strong>Experience:</strong> 6 months–2 years</p>
+
+            <p><strong>Sets per muscle:</strong> 8–12 weekly sets</p>
+
+            <p><strong>Repetitions:</strong> 6–12 reps</p>
+
+            <p><strong>Rest:</strong> 90–180 seconds</p>
+
+            <p><strong>Training:</strong> 3–5 days weekly</p>
+
+            <p>
+                Focus on progressive overload, good technique
+                and consistent recovery.
+            </p>
+        </div>
+
+
+        <div class="level-card">
+            <h3>🔥 Advanced</h3>
+
+            <p><strong>Experience:</strong> 2+ years</p>
+
+            <p><strong>Sets per muscle:</strong> 12–20 weekly sets</p>
+
+            <p><strong>Repetitions:</strong> 5–15 reps</p>
+
+            <p><strong>Rest:</strong> 2–3 minutes or more</p>
+
+            <p><strong>Training:</strong> 4–6 days weekly</p>
+
+            <p>
+                Focus on managing training volume, intensity
+                and recovery.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- WEEKLY SETS -->
+
+<div class="details-section">
+
+    <h2>📊 Recommended Weekly Sets Per Muscle</h2>
+
+    <p style="margin-bottom:18px;">
+        These are general starting ranges for healthy adults
+        performing resistance training.
+    </p>
+
+    <div class="details-table">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Muscle Group</th>
+                    <th>Beginner</th>
+                    <th>Intermediate</th>
+                    <th>Advanced</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Chest</td>
+                    <td>4–8</td>
+                    <td>8–12</td>
+                    <td>12–20</td>
+                </tr>
+
+                <tr>
+                    <td>Back</td>
+                    <td>4–8</td>
+                    <td>8–12</td>
+                    <td>12–20</td>
+                </tr>
+
+                <tr>
+                    <td>Shoulders</td>
+                    <td>4–8</td>
+                    <td>8–12</td>
+                    <td>10–16</td>
+                </tr>
+
+                <tr>
+                    <td>Biceps</td>
+                    <td>2–6</td>
+                    <td>6–10</td>
+                    <td>8–14</td>
+                </tr>
+
+                <tr>
+                    <td>Triceps</td>
+                    <td>2–6</td>
+                    <td>6–10</td>
+                    <td>8–14</td>
+                </tr>
+
+                <tr>
+                    <td>Quadriceps</td>
+                    <td>4–8</td>
+                    <td>8–12</td>
+                    <td>12–16</td>
+                </tr>
+
+                <tr>
+                    <td>Hamstrings</td>
+                    <td>4–6</td>
+                    <td>6–10</td>
+                    <td>8–14</td>
+                </tr>
+
+                <tr>
+                    <td>Calves</td>
+                    <td>4–6</td>
+                    <td>6–10</td>
+                    <td>8–14</td>
+                </tr>
+
+                <tr>
+                    <td>Abs</td>
+                    <td>2–6</td>
+                    <td>6–10</td>
+                    <td>8–14</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="notice">
+        Weekly sets are approximate working sets per muscle.
+        Count exercises that directly train a muscle and
+        consider indirect work from compound exercises too.
+        Start at the lower end and increase only when recovery
+        and progress are good.
+    </div>
+
+</div>
+
+
+<!-- REST PERIODS -->
+
+<div class="details-section">
+
+    <h2>⏱️ Rest Time Between Sets</h2>
+
+    <div class="details-table">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Exercise Type</th>
+                    <th>Recommended Rest</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Heavy compound exercises</td>
+                    <td>2–3 minutes or more</td>
+                    <td>Squats, Deadlifts</td>
+                </tr>
+
+                <tr>
+                    <td>Moderate exercises</td>
+                    <td>1–2 minutes</td>
+                    <td>Bench Press, Rows</td>
+                </tr>
+
+                <tr>
+                    <td>Isolation exercises</td>
+                    <td>1–2 minutes</td>
+                    <td>Bicep Curls, Lateral Raises</td>
+                </tr>
+
+                <tr>
+                    <td>Abdominal exercises</td>
+                    <td>30–90 seconds</td>
+                    <td>Crunches, Leg Raises</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="notice">
+        Rest longer if you need it to maintain good technique
+        and performance in your next set.
+    </div>
+
+</div>
+
+
+<!-- MUSCLE RECOVERY -->
+
+<div class="details-section">
+
+    <h2>🛌 Muscle Recovery Time</h2>
+
+    <div class="details-grid">
+
+        <div class="level-card">
+            <h3>Small Muscle Groups</h3>
+            <p>Biceps, Triceps and Calves</p>
+            <p><strong>Typical recovery:</strong> 1–2 days</p>
+        </div>
+
+        <div class="level-card">
+            <h3>Large Muscle Groups</h3>
+            <p>Chest, Back and Legs</p>
+            <p><strong>Typical recovery:</strong> 2–3 days</p>
+        </div>
+
+        <div class="level-card">
+            <h3>Core Muscles</h3>
+            <p>Abs and Obliques</p>
+            <p><strong>Typical recovery:</strong> 1–2 days</p>
+        </div>
+
+    </div>
+
+    <p>
+        Recovery time varies with exercise intensity, training
+        experience, sleep, nutrition and individual response.
+        Avoid training a muscle hard again if it is still
+        significantly sore or performance has not recovered.
+    </p>
+
+</div>
+
+
+<!-- TRAINING TIPS -->
+
+<div class="details-section">
+
+    <h2>💡 Important Fitness Tips</h2>
+
+    <div class="tip-list">
+
+        <div class="tip-item">
+            <h4>🔥 Warm Up</h4>
+            <p>
+                Spend around 5–10 minutes warming up before
+                your workout. Use lighter warm-up sets too.
+            </p>
+        </div>
+
+        <div class="tip-item">
+            <h4>📈 Progressive Overload</h4>
+            <p>
+                Gradually increase repetitions, weight or
+                training volume while maintaining good form.
+            </p>
+        </div>
+
+        <div class="tip-item">
+            <h4>🥗 Eat Properly</h4>
+            <p>
+                Eat balanced meals with enough protein,
+                carbohydrates, healthy fats and vegetables.
+            </p>
+        </div>
+
+        <div class="tip-item">
+            <h4>💧 Stay Hydrated</h4>
+            <p>
+                Drink water regularly, especially before,
+                during and after exercise.
+            </p>
+        </div>
+
+        <div class="tip-item">
+            <h4>😴 Sleep Well</h4>
+            <p>
+                Aim for 7–9 hours of sleep each night
+                to support recovery.
+            </p>
+        </div>
+
+        <div class="tip-item">
+            <h4>🎯 Be Consistent</h4>
+            <p>
+                Follow a realistic training schedule.
+                Consistency matters more than perfection.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SAFETY -->
+
+<div class="details-section">
+
+    <h2>⚠️ Workout Safety</h2>
+
+    <p>
+        Always learn the correct technique before increasing
+        weights. Do not sacrifice form to lift heavier.
+    </p>
+
+    <p style="margin-top:10px;">
+        Stop exercising if you experience sharp pain,
+        dizziness, chest pain or unusual shortness of breath.
+        Seek appropriate medical advice when needed.
+    </p>
+
+</div>
+
+{% endblock %}

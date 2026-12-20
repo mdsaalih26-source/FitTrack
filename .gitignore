@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Database - don't upload personal user records
+instance/
+fittrack.db
+
+# Environment and secrets
+.env
+
+# VS Code
+.vscode/

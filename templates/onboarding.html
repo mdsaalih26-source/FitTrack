@@ -1,0 +1,243 @@
+
+{% extends "base.html" %}
+
+{% block title %}FitTrack - Setup Your Profile{% endblock %}
+
+{% block auth_content %}
+
+<style>
+.onboarding-container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: #171727;
+    border: 1px solid #303047;
+    border-radius: 20px;
+}
+
+.onboarding-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.onboarding-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.onboarding-header p {
+    color: #a1a1b5;
+    font-size: 14px;
+}
+
+.onboarding-logo {
+    color: #a78bfa;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.onboarding-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.onboarding-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.onboarding-group label {
+    color: #ddd;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.onboarding-group input,
+.onboarding-group select {
+    width: 100%;
+    padding: 14px;
+    background: #10101d;
+    color: white;
+    border: 1px solid #36364d;
+    border-radius: 10px;
+    outline: none;
+}
+
+.onboarding-group input:focus,
+.onboarding-group select:focus {
+    border-color: #8b5cf6;
+}
+
+.onboarding-group option {
+    background: #171727;
+    color: white;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.section-title {
+    grid-column: 1 / -1;
+    font-size: 17px;
+    color: #a78bfa;
+    border-bottom: 1px solid #34344b;
+    padding-bottom: 10px;
+    margin-top: 12px;
+}
+
+.onboarding-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #7c3aed, #9333ea);
+    cursor: pointer;
+}
+
+.onboarding-btn:hover {
+    opacity: 0.9;
+}
+
+@media(max-width: 650px) {
+    .onboarding-container {
+        padding: 22px;
+    }
+
+    .onboarding-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width,
+    .section-title {
+        grid-column: 1;
+    }
+}
+</style>
+
+<div class="onboarding-container">
+
+    <div class="onboarding-header">
+
+        <div class="onboarding-logo">🏋 FitTrack</div>
+
+        <h1>Let's Set Up Your Profile!</h1>
+
+        <p>
+            Tell us about yourself so we can create
+            a fitness plan that matches your goals.
+        </p>
+
+    </div>
+
+    <form method="POST" action="{{ url_for('onboarding') }}">
+
+        <div class="onboarding-grid">
+
+            <h3 class="section-title">Personal Information</h3>
+
+            <div class="onboarding-group">
+                <label>Age</label>
+                <input
+                    type="number"
+                    name="age"
+                    min="13"
+                    max="100"
+                    placeholder="Enter your age"
+                    value="{{ user.age if user and user.age else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="onboarding-group">
+                <label>Gender</label>
+                <select name="gender">
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+            </div>
+
+            <div class="onboarding-group">
+                <label>Height (cm)</label>
+                <input
+                    type="number"
+                    name="height"
+                    min="50"
+                    max="250"
+                    step="0.1"
+                    placeholder="Example: 170"
+                    value="{{ user.height if user and user.height else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="onboarding-group">
+                <label>Weight (kg)</label>
+                <input
+                    type="number"
+                    name="weight"
+                    min="20"
+                    max="300"
+                    step="0.1"
+                    placeholder="Example: 65"
+                    value="{{ user.weight if user and user.weight else '' }}"
+                    required
+                >
+            </div>
+
+            <h3 class="section-title">Fitness Information</h3>
+
+            <div class="onboarding-group full-width">
+                <label>What is your fitness goal?</label>
+                <select name="goal" required>
+                    <option value="">Select your goal</option>
+                    <option value="Weight Loss">Weight Loss</option>
+                    <option value="Muscle Gain">Muscle Gain</option>
+                    <option value="Maintain Weight">Maintain Weight</option>
+                    <option value="Improve Fitness">Improve Fitness</option>
+                </select>
+            </div>
+
+            <div class="onboarding-group">
+                <label>Activity Level</label>
+                <select name="activity" required>
+                    <option value="">Select activity level</option>
+                    <option value="Sedentary">Sedentary</option>
+                    <option value="Lightly Active">Lightly Active</option>
+                    <option value="Moderately Active">Moderately Active</option>
+                    <option value="Very Active">Very Active</option>
+                </select>
+            </div>
+
+            <div class="onboarding-group">
+                <label>Fitness Experience</label>
+                <select name="experience" required>
+                    <option value="">Select experience</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="onboarding-btn">
+            Save Profile & Continue →
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,350 @@
+
+{% extends "base.html" %}
+
+{% block title %}FitTrack - Sign Up{% endblock %}
+
+{% block auth_content %}
+
+<style>
+.signup-container {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #171727;
+    border: 1px solid #303047;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.signup-left {
+    background: linear-gradient(145deg, #7c3aed, #32145f, #151025);
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.signup-brand {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 65px;
+}
+
+.signup-brand span {
+    color: #ddd6fe;
+}
+
+.signup-left h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.signup-left p {
+    color: #e9ddff;
+    line-height: 1.8;
+}
+
+.signup-benefits {
+    margin-top: 30px;
+}
+
+.signup-benefits p {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.signup-right {
+    padding: 40px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.signup-right h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.signup-subtitle {
+    color: #a1a1b5;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.signup-group {
+    margin-bottom: 16px;
+}
+
+.signup-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.signup-group input {
+    width: 100%;
+    padding: 13px;
+    background: #10101d;
+    color: white;
+    border: 1px solid #36364d;
+    border-radius: 9px;
+    outline: none;
+}
+
+.signup-group input:focus {
+    border-color: #8b5cf6;
+}
+
+.signup-password {
+    position: relative;
+}
+
+.signup-password input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #a78bfa;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.signup-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #7c3aed, #9333ea);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.signup-btn:hover {
+    opacity: 0.9;
+}
+
+.signup-footer {
+    text-align: center;
+    color: #a1a1b5;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.signup-footer a {
+    color: #a78bfa;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.signup-message {
+    background: #492323;
+    color: #ffb4b4;
+    padding: 11px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .signup-container {
+        grid-template-columns: 1fr;
+    }
+
+    .signup-left {
+        padding: 30px;
+    }
+
+    .signup-brand {
+        margin-bottom: 25px;
+    }
+
+    .signup-left h1 {
+        font-size: 32px;
+    }
+
+    .signup-benefits {
+        display: none;
+    }
+
+    .signup-right {
+        padding: 30px 25px;
+    }
+}
+</style>
+
+<div class="signup-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="signup-left">
+
+        <div class="signup-brand">
+            🏋 Fit<span>Track</span>
+        </div>
+
+        <h1>Start Your Fitness Journey!</h1>
+
+        <p>
+            Build healthy habits, track your workouts,
+            monitor your nutrition and become a
+            stronger version of yourself.
+        </p>
+
+        <div class="signup-benefits">
+            <p>✓ Personalized workout plans</p>
+            <p>✓ Smart diet tracking</p>
+            <p>✓ Track your fitness progress</p>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="signup-right">
+
+        <h2>Create Account</h2>
+
+        <p class="signup-subtitle">
+            Join FitTrack and achieve your goals.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="signup-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('signup') }}">
+
+            <div class="signup-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="signup-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="signup-group">
+                <label>Phone Number</label>
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    pattern="[0-9+() -]{7,20}"
+                    title="Enter a valid phone number"
+                >
+            </div>
+
+            <div class="signup-group">
+                <label>Password</label>
+                <div class="signup-password">
+                    <input
+                        type="password"
+                        id="signup-password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="toggleSignupPassword('signup-password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="signup-group">
+                <label>Confirm Password</label>
+                <div class="signup-password">
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="toggleSignupPassword('confirm-password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="signup-btn">
+                Create Account →
+            </button>
+
+        </form>
+
+        <div class="signup-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign In</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleSignupPassword(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Hide";
+    } else {
+        input.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+document.querySelector(".signup-container form").addEventListener("submit", function(event) {
+    const password = document.getElementById("signup-password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+
+    if (password !== confirmPassword) {
+        event.preventDefault();
+        alert("Passwords do not match. Please try again.");
+    }
+});
+</script>
+
+{% endblock %}

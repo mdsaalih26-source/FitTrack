@@ -1,0 +1,665 @@
+
+{% extends "base.html" %}
+
+{% block title %}Workout Plan | FitTrack{% endblock %}
+
+{% block content %}
+
+<div class="workout-page">
+
+    <!-- HEADER -->
+    <div class="workout-header">
+        <div>
+            <p class="small-heading">FITTRACK FITNESS</p>
+            <h1>Workout Planner</h1>
+            <p>Build your workout, train consistently and track your progress.</p>
+        </div>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="workout-stats">
+
+        <div class="workout-stat-card">
+            <span>Workout Time</span>
+            <h2>{{ workout_minutes|default(0) }} min</h2>
+        </div>
+
+        <div class="workout-stat-card">
+            <span>Calories Burned</span>
+            <h2>{{ calories_burned|default(0) }} kcal</h2>
+        </div>
+
+        <div class="workout-stat-card">
+            <span>Fitness Level</span>
+            <h2>{{ user.experience|default('Beginner', true) }}</h2>
+        </div>
+
+    </div>
+
+    <!-- WORKOUT SPLITS -->
+    <section class="workout-section">
+
+        <div class="section-heading">
+            <h2>Choose Your Workout Split</h2>
+            <p>Select a training routine.</p>
+        </div>
+
+        <div class="split-grid">
+
+            <button type="button" class="split-card"
+                    data-split="Upper Lower Split">
+                <h3>Upper / Lower</h3>
+                <p>Train upper and lower body on separate days.</p>
+            </button>
+
+            <button type="button" class="split-card"
+                    data-split="Push Pull Legs">
+                <h3>Push Pull Legs</h3>
+                <p>Organize workouts by movement patterns.</p>
+            </button>
+
+            <button type="button" class="split-card"
+                    data-split="Full Body Split">
+                <h3>Full Body</h3>
+                <p>Train your entire body in each session.</p>
+            </button>
+
+        </div>
+
+        <div id="scheduleDisplay" class="schedule-display">
+            Select a workout split to view its schedule.
+        </div>
+
+    </section>
+
+    <!-- EXERCISE LIBRARY -->
+    <section class="workout-section">
+
+        <div class="section-heading">
+            <h2>Exercise Library</h2>
+            <p>Choose exercises for your workout.</p>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="exercise-filters">
+
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="Chest">Chest</button>
+            <button type="button" class="filter-btn" data-filter="Back">Back</button>
+            <button type="button" class="filter-btn" data-filter="Shoulders">Shoulders</button>
+            <button type="button" class="filter-btn" data-filter="Biceps">Biceps</button>
+            <button type="button" class="filter-btn" data-filter="Triceps">Triceps</button>
+            <button type="button" class="filter-btn" data-filter="Legs">Legs</button>
+            <button type="button" class="filter-btn" data-filter="Abs">Abs</button>
+            <button type="button" class="filter-btn" data-filter="Calves">Calves</button>
+
+        </div>
+
+        <!-- DATABASE EXERCISES -->
+        <div class="exercise-library-grid" id="exerciseLibrary">
+
+            {% for exercise in exercises %}
+
+            <div class="exercise-library-card"
+                 data-category="{{ exercise.muscle_group }}">
+
+                <span class="exercise-category">
+                    {{ exercise.muscle_group }}
+                </span>
+
+                <h3>{{ exercise.name }}</h3>
+
+                <p>{{ exercise.instructions }}</p>
+
+                <small>
+                    {{ exercise.equipment }} · {{ exercise.difficulty }}
+                </small>
+
+                <div class="exercise-inputs">
+
+                    <div>
+                        <label>Sets</label>
+                        <input type="number"
+                               class="exercise-sets"
+                               value="3"
+                               min="1"
+                               max="20">
+                    </div>
+
+                    <div>
+                        <label>Reps</label>
+                        <input type="number"
+                               class="exercise-reps"
+                               value="12"
+                               min="1"
+                               max="100">
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="add-exercise-btn"
+                        data-name="{{ exercise.name }}"
+                        data-category="{{ exercise.muscle_group }}">
+                    + Add Exercise
+                </button>
+
+            </div>
+
+            {% else %}
+
+            <p>No exercises found in the database.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- CREATE WORKOUT -->
+    <section class="workout-section">
+
+        <div class="section-heading">
+            <h2>Create Your Workout</h2>
+            <p>Review your selected exercises and save your workout.</p>
+        </div>
+
+        <div class="selected-workout-card">
+
+            <div class="selected-header">
+                <h3>Selected Exercises</h3>
+
+                <button type="button" id="clearExercises" class="clear-btn">
+                    Clear All
+                </button>
+            </div>
+
+            <div id="selectedExercises">
+                <p class="empty-message">
+                    No exercises selected yet.
+                </p>
+            </div>
+
+            <!-- WORKOUT FORM -->
+            <form method="POST"
+                  action="{{ url_for('workout') }}"
+                  id="workoutForm"
+                  data-weight="{{ user.weight|default(70, true) }}">
+
+                <input type="hidden"
+                       name="selected_exercises"
+                       id="selectedExercisesInput"
+                       value="[]">
+
+                <div class="workout-form-grid">
+
+                    <div class="form-group">
+                        <label for="workoutName">Workout Name</label>
+
+                        <input type="text"
+                               name="workout_name"
+                               id="workoutName"
+                               placeholder="Example: Chest Day"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">Workout Duration (minutes)</label>
+
+                        <input type="number"
+                               name="duration"
+                               id="duration"
+                               min="1"
+                               max="600"
+                               placeholder="Example: 45"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calories">Estimated Calories Burned</label>
+
+                        <input type="number"
+                               id="calories"
+                               placeholder="Calculated automatically"
+                               readonly>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-workout-btn">
+                    Save Workout
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- WORKOUT HISTORY -->
+    <section class="workout-section">
+
+        <div class="section-heading">
+            <h2>Workout History</h2>
+            <p>Your previously saved workouts.</p>
+        </div>
+
+        <div class="workout-history">
+
+            {% for item in workouts %}
+
+            <div class="history-card">
+
+                <div>
+                    <h3>{{ item.workout_name }}</h3>
+                    <p>{{ item.created_at.strftime('%d %b %Y') }}</p>
+                </div>
+
+                <div class="history-stats">
+                    <span>{{ item.duration_minutes }} min</span>
+                    <span>{{ item.calories_burned }} kcal</span>
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <p class="empty-message">
+                No workout history available. Save your first workout!
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =====================================
+    // ELEMENTS
+    // =====================================
+
+    const selectedExercises = [];
+
+    const selectedContainer =
+        document.getElementById("selectedExercises");
+
+    const hiddenInput =
+        document.getElementById("selectedExercisesInput");
+
+    const durationInput =
+        document.getElementById("duration");
+
+    const caloriesInput =
+        document.getElementById("calories");
+
+    const workoutForm =
+        document.getElementById("workoutForm");
+
+    // Read weight from the form's data attribute.
+    // No Jinja expressions are used inside JavaScript.
+    const userWeight =
+        Number(workoutForm.dataset.weight) || 70;
+
+
+    // =====================================
+    // CALORIE ESTIMATION
+    // =====================================
+
+    const metValues = {
+        "Chest": 5,
+        "Back": 5,
+        "Shoulders": 4.5,
+        "Biceps": 3.5,
+        "Triceps": 3.5,
+        "Legs": 6,
+        "Abs": 3.8,
+        "Calves": 4
+    };
+
+
+    function calculateCalories() {
+
+        const duration = Number(durationInput.value);
+
+        if (
+            !duration ||
+            duration <= 0 ||
+            selectedExercises.length === 0
+        ) {
+            caloriesInput.value = "";
+            return;
+        }
+
+        let totalMET = 0;
+
+        selectedExercises.forEach(function (exercise) {
+
+            totalMET += metValues[exercise.category] || 4;
+
+        });
+
+        const averageMET =
+            totalMET / selectedExercises.length;
+
+        const calories =
+            averageMET * 3.5 * userWeight / 200 * duration;
+
+        caloriesInput.value = Math.round(calories);
+
+    }
+
+
+    // =====================================
+    // DISPLAY SELECTED EXERCISES
+    // =====================================
+
+    function displaySelectedExercises() {
+
+        selectedContainer.innerHTML = "";
+
+        if (selectedExercises.length === 0) {
+
+            selectedContainer.innerHTML =
+                '<p class="empty-message">No exercises selected yet.</p>';
+
+        }
+
+        selectedExercises.forEach(function (exercise, index) {
+
+            const row = document.createElement("div");
+
+            row.className = "selected-exercise-row";
+
+            const info = document.createElement("div");
+
+            const name = document.createElement("strong");
+
+            name.textContent = exercise.name;
+
+            const details = document.createElement("p");
+
+            details.textContent =
+                exercise.category + " · " +
+                exercise.sets + " sets · " +
+                exercise.reps + " reps";
+
+            info.appendChild(name);
+
+            info.appendChild(details);
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+
+            removeButton.textContent = "Remove";
+
+            removeButton.className = "remove-exercise-btn";
+
+            removeButton.addEventListener("click", function () {
+
+                selectedExercises.splice(index, 1);
+
+                updateWorkout();
+
+            });
+
+            row.appendChild(info);
+
+            row.appendChild(removeButton);
+
+            selectedContainer.appendChild(row);
+
+        });
+
+        hiddenInput.value =
+            JSON.stringify(selectedExercises);
+
+    }
+
+
+    // =====================================
+    // UPDATE WORKOUT
+    // =====================================
+
+    function updateWorkout() {
+
+        displaySelectedExercises();
+
+        calculateCalories();
+
+    }
+
+
+    // =====================================
+    // ADD EXERCISE
+    // =====================================
+
+    document.querySelectorAll(".add-exercise-btn")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const card =
+                    button.closest(".exercise-library-card");
+
+                const name = button.dataset.name;
+
+                const category = button.dataset.category;
+
+                const sets = Number(
+                    card.querySelector(".exercise-sets").value
+                );
+
+                const reps = Number(
+                    card.querySelector(".exercise-reps").value
+                );
+
+                if (
+                    !sets ||
+                    !reps ||
+                    sets < 1 ||
+                    sets > 20 ||
+                    reps < 1 ||
+                    reps > 100
+                ) {
+
+                    alert("Please enter valid sets and reps.");
+
+                    return;
+
+                }
+
+                const alreadyAdded =
+                    selectedExercises.some(function (exercise) {
+
+                        return exercise.name === name;
+
+                    });
+
+                if (alreadyAdded) {
+
+                    alert("This exercise is already selected.");
+
+                    return;
+
+                }
+
+                selectedExercises.push({
+
+                    name: name,
+
+                    category: category,
+
+                    sets: sets,
+
+                    reps: reps
+
+                });
+
+                updateWorkout();
+
+            });
+
+        });
+
+
+    // =====================================
+    // CLEAR EXERCISES
+    // =====================================
+
+    document.getElementById("clearExercises")
+        .addEventListener("click", function () {
+
+            selectedExercises.length = 0;
+
+            updateWorkout();
+
+        });
+
+
+    // =====================================
+    // DURATION CHANGE
+    // =====================================
+
+    durationInput.addEventListener(
+        "input",
+        calculateCalories
+    );
+
+
+    // =====================================
+    // FILTER EXERCISES
+    // =====================================
+
+    document.querySelectorAll(".filter-btn")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                document.querySelectorAll(".filter-btn")
+                    .forEach(function (btn) {
+
+                        btn.classList.remove("active");
+
+                    });
+
+                button.classList.add("active");
+
+                const filter = button.dataset.filter;
+
+                document.querySelectorAll(".exercise-library-card")
+                    .forEach(function (card) {
+
+                        const category = card.dataset.category;
+
+                        card.style.display =
+                            filter === "all" || category === filter
+                                ? ""
+                                : "none";
+
+                    });
+
+            });
+
+        });
+
+
+    // =====================================
+    // WORKOUT SPLIT SCHEDULE
+    // =====================================
+
+    const schedules = {
+
+        "Upper Lower Split":
+            "Monday: Upper Body | Tuesday: Lower Body | Wednesday: Rest | Thursday: Upper Body | Friday: Lower Body | Saturday: Rest | Sunday: Rest",
+
+        "Push Pull Legs":
+            "Monday: Push | Tuesday: Pull | Wednesday: Legs | Thursday: Rest | Friday: Push | Saturday: Pull | Sunday: Legs",
+
+        "Full Body Split":
+            "Monday: Full Body | Tuesday: Rest | Wednesday: Full Body | Thursday: Rest | Friday: Full Body | Saturday: Rest | Sunday: Rest"
+
+    };
+
+
+    document.querySelectorAll(".split-card")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                document.querySelectorAll(".split-card")
+                    .forEach(function (card) {
+
+                        card.classList.remove("active");
+
+                    });
+
+                button.classList.add("active");
+
+                const split = button.dataset.split;
+
+                document.getElementById("scheduleDisplay")
+                    .textContent = schedules[split];
+
+            });
+
+        });
+
+
+    // =====================================
+    // FORM VALIDATION
+    // =====================================
+
+    workoutForm.addEventListener("submit", function (event) {
+
+        if (selectedExercises.length === 0) {
+
+            event.preventDefault();
+
+            alert("Please add at least one exercise.");
+
+            return;
+
+        }
+
+        const duration = Number(durationInput.value);
+
+        if (
+            !duration ||
+            duration < 1 ||
+            duration > 600
+        ) {
+
+            event.preventDefault();
+
+            alert("Enter a workout duration between 1 and 600 minutes.");
+
+            return;
+
+        }
+
+        hiddenInput.value =
+            JSON.stringify(selectedExercises);
+
+    });
+
+
+    // INITIAL DISPLAY
+    updateWorkout();
+
+});
+
+</script>
+
+{% endblock %}

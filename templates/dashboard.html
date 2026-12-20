@@ -1,0 +1,468 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | FitTrack{% endblock %}
+
+{% block heading %}Dashboard{% endblock %}
+
+{% block subtitle %}
+Welcome back, {{ user.name }}! Let's achieve your fitness goals today.
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        margin-bottom: 22px;
+    }
+
+    .dashboard-card {
+        background: #171727;
+        border: 1px solid #292941;
+        border-radius: 16px;
+        padding: 22px;
+        min-width: 0;
+    }
+
+    .dashboard-card h3 {
+        font-size: 17px;
+        margin-bottom: 18px;
+    }
+
+    .calorie-number {
+        font-size: 34px;
+        font-weight: bold;
+        color: #a78bfa;
+        margin: 12px 0;
+    }
+
+    .muted {
+        color: #a1a1b5;
+        font-size: 13px;
+    }
+
+    .nutrition-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .nutrition-item {
+        background: #202035;
+        border-radius: 12px;
+        padding: 15px;
+    }
+
+    .nutrition-item h4 {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .nutrition-item p {
+        font-size: 12px;
+        color: #a1a1b5;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .action-link {
+        background: #202035;
+        border: 1px solid #292941;
+        padding: 17px;
+        border-radius: 12px;
+        display: block;
+        transition: 0.2s;
+    }
+
+    .action-link:hover {
+        border-color: #8b5cf6;
+        transform: translateY(-2px);
+    }
+
+    .action-icon {
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .action-link h4 {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .action-link p {
+        font-size: 12px;
+        color: #a1a1b5;
+    }
+
+    .activity-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid #292941;
+    }
+
+    .activity-row:last-child {
+        border-bottom: none;
+    }
+
+    .activity-name {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .activity-detail {
+        color: #a1a1b5;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .activity-value {
+        color: #a78bfa;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .goal-card {
+        background: linear-gradient(135deg, #5426a8, #241746);
+        border-radius: 16px;
+        padding: 23px;
+        margin-bottom: 22px;
+    }
+
+    .goal-card h3 {
+        margin-bottom: 9px;
+    }
+
+    .goal-card p {
+        color: #e2d8ff;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .goal-value {
+        font-size: 28px;
+        font-weight: bold;
+        margin: 15px 0;
+    }
+
+    .empty-message {
+        color: #a1a1b5;
+        font-size: 13px;
+        padding: 15px 0;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .section-heading a {
+        color: #a78bfa;
+        font-size: 13px;
+    }
+
+    @media(max-width: 900px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 500px) {
+        .nutrition-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-actions {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>
+
+<!-- WELCOME BANNER -->
+
+<div class="goal-card">
+    <h3>🔥 Keep Going, {{ user.name }}!</h3>
+
+    <p>
+        Every workout and healthy meal brings you closer
+        to your fitness goal.
+    </p>
+
+    <div class="goal-value">
+        {{ user.goal or "Stay Healthy" }}
+    </div>
+
+    <p>
+        Your fitness journey starts with consistency.
+    </p>
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p>🔥 Calories Consumed</p>
+        <h2>{{ total_calories|default(0)|round|int }}</h2>
+        <p>kcal today</p>
+    </div>
+
+    <div class="stat-card">
+        <p>💪 Protein Intake</p>
+        <h2>{{ total_protein|default(0)|round|int }}g</h2>
+        <p>Today's protein</p>
+    </div>
+
+    <div class="stat-card">
+        <p>🏃 Workout Time</p>
+        <h2>{{ workout_minutes|default(0) }}</h2>
+        <p>Minutes today</p>
+    </div>
+
+    <div class="stat-card">
+        <p>⚡ Calories Burned</p>
+        <h2>{{ calories_burned|default(0)|round|int }}</h2>
+        <p>kcal today</p>
+    </div>
+
+</div>
+
+
+<!-- CALORIES AND QUICK ACTIONS -->
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+
+        <h3>🍎 Daily Calorie Intake</h3>
+
+        <p class="muted">Your daily calorie target</p>
+
+        <div class="calorie-number">
+            {{ total_calories|default(0)|round|int }}
+            <span style="font-size:15px;color:#a1a1b5;">
+                / {{ calorie_goal|default(2000) }} kcal
+            </span>
+        </div>
+
+        <div class="progress-bar">
+    <progress
+        class="calorie-progress"
+        value="{{ calorie_percentage|default(0) }}"
+        max="100">
+    </progress>
+</div>
+
+        <p class="muted" style="margin-top:12px;">
+            {{ calorie_percentage|default(0) }}% of your daily target completed
+        </p>
+
+        <div class="nutrition-grid">
+
+            <div class="nutrition-item">
+                <h4>{{ total_protein|default(0)|round|int }}g</h4>
+                <p>Protein</p>
+            </div>
+
+            <div class="nutrition-item">
+                <h4>{{ total_carbs|default(0)|round|int }}g</h4>
+                <p>Carbohydrates</p>
+            </div>
+
+            <div class="nutrition-item">
+                <h4>{{ total_fat|default(0)|round|int }}g</h4>
+                <p>Fat</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <h3>⚡ Quick Actions</h3>
+
+        <div class="quick-actions">
+
+            <a href="{{ url_for('workout') }}" class="action-link">
+                <div class="action-icon">🏋️</div>
+                <h4>Workout</h4>
+                <p>View workout plan</p>
+            </a>
+
+            <a href="{{ url_for('diet') }}" class="action-link">
+                <div class="action-icon">🥗</div>
+                <h4>Add Food</h4>
+                <p>Track your meals</p>
+            </a>
+
+            <a href="{{ url_for('progress') }}" class="action-link">
+                <div class="action-icon">📈</div>
+                <h4>Progress</h4>
+                <p>Track your weight</p>
+            </a>
+
+            <a href="{{ url_for('profile') }}" class="action-link">
+                <div class="action-icon">👤</div>
+                <h4>My Profile</h4>
+                <p>Update your details</p>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TODAY'S FOOD -->
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+
+        <div class="section-heading">
+            <h3>🥗 Today's Food</h3>
+            <a href="{{ url_for('diet') }}">View all →</a>
+        </div>
+
+        {% if foods %}
+
+            {% for food in foods %}
+
+                <div class="activity-row">
+
+                    <div>
+                        <div class="activity-name">
+                            {{ food.food_name }}
+                        </div>
+
+                        <div class="activity-detail">
+                            {{ food.meal_type }} · {{ food.quantity|round|int }}g
+                        </div>
+                    </div>
+
+                    <div class="activity-value">
+                        {{ food.calories|round|int }} kcal
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-message">
+                No food added today. Start tracking your meals!
+            </p>
+
+            <a href="{{ url_for('diet') }}" class="btn">
+                + Add Food
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- TODAY'S WORKOUT -->
+
+    <div class="dashboard-card">
+
+        <div class="section-heading">
+            <h3>💪 Today's Workouts</h3>
+            <a href="{{ url_for('workout') }}">View all →</a>
+        </div>
+
+        {% if workouts %}
+
+            {% for item in workouts %}
+
+                <div class="activity-row">
+
+                    <div>
+                        <div class="activity-name">
+                            {{ item.workout_name }}
+                        </div>
+
+                        <div class="activity-detail">
+                            {{ item.duration_minutes }} minutes
+                        </div>
+                    </div>
+
+                    <div class="activity-value">
+                        {{ item.calories_burned|round|int }} kcal
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-message">
+                No workouts recorded today.
+            </p>
+
+            <a href="{{ url_for('workout') }}" class="btn">
+                + Add Workout
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- USER DETAILS -->
+
+<div class="dashboard-card">
+
+    <h3>👤 Your Fitness Information</h3>
+
+    <div class="nutrition-grid">
+
+        <div class="nutrition-item">
+            <h4>{{ user.age or 0 }}</h4>
+            <p>Age (years)</p>
+        </div>
+
+        <div class="nutrition-item">
+            <h4>{{ user.weight or 0 }} kg</h4>
+            <p>Current Weight</p>
+        </div>
+
+        <div class="nutrition-item">
+            <h4>{{ user.height or 0 }} cm</h4>
+            <p>Height</p>
+        </div>
+
+    </div>
+
+    <p class="muted" style="margin-top:18px;">
+        Activity Level: {{ user.activity or "Not specified" }}
+    </p>
+
+    <p class="muted" style="margin-top:8px;">
+        Fitness Goal: {{ user.goal or "Not specified" }}
+    </p>
+
+</div>
+
+{% endblock %}

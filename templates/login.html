@@ -1,0 +1,291 @@
+
+{% extends "base.html" %}
+
+{% block title %}FitTrack - Login{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block auth_content %}
+
+<style>
+/* LOGIN PAGE */
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #0d0c18;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background: #171727;
+    border: 1px solid #302d43;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* LEFT IMAGE PANEL */
+.login-left {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px;
+    background:
+        linear-gradient(90deg, rgba(15,8,30,.92), rgba(30,12,55,.45)),
+        url("{{ url_for('static', filename='images/bodybuilder.png') }}")
+        center / cover no-repeat;
+}
+
+.brand {
+    position: absolute;
+    top: 35px;
+    left: 45px;
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+}
+
+.brand span {
+    color: #c4a5ff;
+}
+
+.login-left h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.login-left p {
+    max-width: 420px;
+    color: #e5d9ff;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.login-tag {
+    color: #c4a5ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* RIGHT FORM PANEL */
+.login-right {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-right h2 {
+    color: white;
+    font-size: 31px;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    color: #aaa7bc;
+    margin-bottom: 30px;
+}
+
+.login-form-group {
+    margin-bottom: 22px;
+}
+
+.login-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #dedbea;
+    font-size: 14px;
+}
+
+.login-form-group input {
+    width: 100%;
+    padding: 15px;
+    background: #100f1c;
+    color: white;
+    border: 1px solid #39354e;
+    border-radius: 10px;
+    outline: none;
+}
+
+.login-form-group input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(139,92,246,.13);
+}
+
+/* PASSWORD */
+.login-password {
+    position: relative;
+}
+
+.login-password input {
+    padding-right: 65px;
+}
+
+.login-password button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #c4a5ff;
+    cursor: pointer;
+}
+
+/* BUTTON */
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(100deg, #7c3aed, #9333ea);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124,58,237,.3);
+}
+
+.signup-link {
+    margin-top: 25px;
+    text-align: center;
+    color: #aaa7bc;
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: #a78bfa;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-flash {
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #492323;
+    color: #ffb4b4;
+    border-radius: 8px;
+}
+
+@media(max-width: 750px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-left {
+        min-height: 300px;
+        padding: 35px;
+    }
+
+    .brand {
+        top: 20px;
+        left: 30px;
+    }
+
+    .login-right {
+        padding: 35px 25px;
+    }
+}
+</style>
+
+<div class="login-container">
+
+    <div class="login-left">
+        <div class="brand">🏋 Fit<span>Track</span></div>
+
+        <div class="login-tag">YOUR FITNESS JOURNEY</div>
+
+        <h1>Train Harder.<br>Live Healthier.</h1>
+
+        <p>
+            Build strength, track your workouts,
+            monitor your nutrition and achieve
+            your fitness goals with FitTrack.
+        </p>
+    </div>
+
+    <div class="login-right">
+
+        <h2>Welcome Back!</h2>
+        <p class="login-subtitle">Sign in to continue your journey.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="login-flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="login-form-group">
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="login-form-group">
+                <label>Password</label>
+
+                <div class="login-password">
+                    <input type="password"
+                           id="loginPassword"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            id="toggleLoginPassword">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In →
+            </button>
+
+        </form>
+
+        <div class="signup-link">
+            Don't have an account?
+            <a href="{{ url_for('signup') }}">Sign Up</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.getElementById("toggleLoginPassword").addEventListener("click", function () {
+    const password = document.getElementById("loginPassword");
+
+    if (password.type === "password") {
+        password.type = "text";
+        this.textContent = "Hide";
+    } else {
+        password.type = "password";
+        this.textContent = "Show";
+    }
+});
+</script>
+
+{% endblock %}
